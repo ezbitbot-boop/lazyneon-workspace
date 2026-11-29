@@ -117,6 +117,8 @@ PostToolUse 가드는 `domain_feedback.mjs batch` 한 명령으로 실행되며,
 | [sqlite-evidence-query](skills/sqlite-evidence-query/SKILL.md) | KEEP-AFTER-FIX |
 | [telegram-chat-extractor](skills/telegram-chat-extractor/SKILL.md) | KEEP-AFTER-FIX |
 
+quota 주의: 커스텀 에이전트가 처리하는 대화에는 기본 에이전트보다 높은 quota 비율이 적용된다. Google은 [antigravity-cli #1890](https://github.com/google-antigravity/antigravity-cli/issues/1890)을 의도된 동작으로 닫으면서 그 범위를 `.agents/agents/*`, 플러그인 에이전트, 그 서브에이전트가 실행하는 대화로 설명했다. 비율과 시작 버전은 밝히지 않았다. 보고자는 Antigravity CLI 1.5.17에서 처음 관찰했다(`agy acp --agent <이름>` 실행, 1.5.16 대비 토큰당 4.00×). 기본 에이전트와 내장 에이전트는 바뀌지 않았다고 했다. `humanize-korean`은 이 Workspace의 플러그인 에이전트(`agents/humanize-monolith.md`, `humanize-diagnostician.md`, `humanize-finalizer.md`)에 일을 맡긴다. 호스트가 이름 있는 에이전트를 제공하지 않으면 에이전트 파일을 별도 호출의 시스템 프롬프트로 쓰는 대체 경로가 있다. 이 경로는 호스트가 호출별 시스템 프롬프트를 지원할 때만 쓸 수 있다. `--agent` 없이 연 기본 세션에서 이 위임이나 대체 경로가 높은 비율로 계산되는지는 [미확인]이다. 긴 글을 윤문하기 전에 남은 quota를 확인한다. 이 Workspace를 `--agent`로 실행할 필요는 없다. 지시는 규칙(`GEMINI.md`)과 스킬로 전달된다.
+
 ## 비활성 실험 기능
 
 `experimental/video-editor/`와 `experimental/web-evidence-capture/`는 파일만 보존하며 자동 발견·라우팅·MCP 등록에서 제외한다.

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- README: 커스텀 에이전트(`--agent` 실행, 플러그인 에이전트와 그 서브에이전트)가 처리하는 대화에 더 높은 quota 비율이 적용된다는 안내 추가(antigravity-cli #1890, Google이 의도된 동작으로 종료, 보고자가 CLI 1.5.17에서 처음 관찰). `humanize-korean`이 기본 세션에서 플러그인 에이전트에 맡길 때 높은 비율이 적용되는지는 미확인으로 표시.
 - citation_guard (새 도메인 가드) + `scripts/citation_grounding.py` CLI(`lazyforensic cite`): 보고서가 인용한 해시·일시·인용문·파일명·단위 수치·인명·도구명을 증거 파일(docx/hwpx/xlsx 내부 텍스트 포함)과 대조해 근거 없는 값을 표·JSON으로 보고. 날짜 형식 차이, UTC↔KST 9시간 환산, 파일 해시·크기 계산값, 폭 없는 문자, 계산 표시·미확인 표시가 붙은 값은 근거 없음으로 세지 않음. 훅은 경고만 하고 쓰기를 막지 않으며, `LAZYNEON_WS_CITATION_STRICT=1`일 때만 FAIL로 차단.
 - 보고서·증거 폴더 판정(`shouldGuard`, `sourceCandidates`, `evidenceCandidates`, 메신저 내보내기 제외)을 `report_scope.mjs`로 옮겨 hallucination_guard와 citation_guard가 같은 판정을 쓰게 함(hallucination_guard 동작 변화 없음).
 - evidence_guard: 폴더 이름 `evidence` 검사를 작업 폴더 기준 경로에만 적용. `…/Evidence/case1` 같은 상위 폴더 이름 때문에 모든 쓰기가 막히던 문제 수정. 작업 폴더 밖 경로와 이름이 evidence인 작업 폴더는 계속 차단.
